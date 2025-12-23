@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My DevOps Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .status {
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .status h3 {
+            color: #2e7d32;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 DevOps CI/CD Project</h1>
+            <p class="subtitle">Automated deployment using GitHub Actions & AWS</p>
+        </header>
+        
+        <div class="status">
+            <h3>✅ Project Status: Active</h3>
+            <p>This website is deployed automatically via CI/CD pipeline</p>
+            <p><strong>Last Deployed:</strong> <span id="timestamp">Loading...</span></p>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>📦 Infrastructure as Code</h3>
+                <p>Terraform manages all AWS resources</p>
+            </div>
+            <div class="feature">
+                <h3>⚡ CI/CD Pipeline</h3>
+                <p>GitHub Actions automates testing & deployment</p>
+            </div>
+            <div class="feature">
+                <h3>🌐 Cloud Hosting</h3>
+                <p>Hosted on AWS S3 with CloudFront CDN</p>
+            </div>
+            <div class="feature">
+                <h3>🔒 Automated Security</h3>
+                <p>HTTPS, secure headers, and monitoring</p>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>📊 Monitoring</h3>
+                <p>Real-time logs and performance tracking</p>
+            </div>
+            <div class="feature">
+                <h3>🔄 Zero Downtime</h3>
+                <p>Seamless updates with rollback capability</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Built by [Your Name] | DevOps Learning Project</p>
+            <p>Pipeline Status: <span id="pipeline-status" style="color: green;">● Running</span></p>
+            <p>Refresh the page to see real-time updates</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Update timestamp
+        const now = new Date();
+        document.getElementById('timestamp').textContent = 
+            now.toLocaleDateString() + ' ' + now.toLocaleTimeString();
+        
+        // Simulate pipeline status updates
+        const statusEl = document.getElementById('pipeline-status');
+        const statuses = ['● Running', '● Testing', '● Deploying', '● Completed'];
+        let index = 0;
+        
+        setInterval(() => {
+            index = (index + 1) % statuses.length;
+            statusEl.textContent = statuses[index];
+        }, 2000);
+    </script>
+</body>
+</html>
